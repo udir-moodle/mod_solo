@@ -187,6 +187,18 @@ class attempt_renderer extends \plugin_renderer_base {
         return $ret;
     }
 
+    /**
+     * Show the teacher's comments on an attempt without any grade.
+     *
+     * @param string $feedback the teacher's comments
+     * @return string HTML
+     */
+    public function show_teachercomments($feedback) {
+        $data = new \stdClass();
+        $data->feedback = $feedback;
+        return $this->output->render_from_template(constants::M_COMPONENT . '/summaryteacherevalcomments', $data);
+    }
+
     function show_waitingforteacher() {
         return $this->output->render_from_template(constants::M_COMPONENT . '/waitingforteacher', []);
     }
@@ -355,7 +367,7 @@ class attempt_renderer extends \plugin_renderer_base {
         $opts['tableid'] = $tableid;
         $opts['tableprops'] = $tableprops;
         $this->page->requires->js_call_amd("mod_solo/datatables", 'init', [$opts]);
-        $this->page->requires->css(new \moodle_url('https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css'));
+        $this->page->requires->css(new \moodle_url('/mod/solo/css/jquery.dataTables.min.css'));
     }
 
     function fetch_recorder_amd($cm) {
